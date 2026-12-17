@@ -20,6 +20,7 @@ android/    Kotlin + Jetpack Compose app
   ir/       IR transmit through ConsumerIrManager
   atv/      Android TV Remote v2 (protobuf, TLS, pairing, mDNS)
   webos/    LG webOS (SSAP WebSocket, pointer socket, SSDP + port sweep, Wake-on-LAN)
+ios/        Swift + SwiftUI app for iPhone (Wi-Fi remotes only), built by .github/workflows/ios.yml
 docs/       landing page (GitHub Pages)
 ```
 
@@ -29,6 +30,22 @@ Download the APK from [Releases](https://github.com/minhngoc2512/irc_remote_app/
 Android 8.0+, in English, Tiếng Việt, 日本語, 한국어, हिन्दी, ไทย, ລາວ and Bahasa Indonesia
 (follows the phone's language; change it from the globe icon on the home screen). IR remotes need a phone with an IR blaster; Wi-Fi remotes need the phone and the TV
 on the same network.
+
+### iPhone
+
+iPhones have no IR blaster, so the iOS app has the Wi-Fi remotes only (Android TV / Google TV and
+LG webOS). It is not on the App Store: download `EzRemote.ipa` from a release tagged `ios-v*` (or
+the `EzRemote-ipa` artifact of the latest "iOS IPA" workflow run) and install it with
+[iloader](https://github.com/nab138/iloader), SideStore or AltStore, which sign it with your Apple
+ID. iOS 17+. Allow "Local Network" when asked, or EzRemote can't see the TVs.
+
+Limits of a sideloaded app: with a free Apple ID the app must be refreshed every 7 days; LG TVs
+are found by a port sweep (SSDP needs an entitlement Apple grants only to App Store apps), and
+Wake-on-LAN broadcasts may be dropped, so turning an LG TV on works only while its Wi-Fi stays
+connected in standby.
+
+To build it yourself on a Mac: `brew install xcodegen && cd ios && xcodegen generate`, then open
+`EzRemote.xcodeproj`. After editing UI strings, run `python3 ios/gen_strings.py`.
 
 ## Build the IR code database
 
