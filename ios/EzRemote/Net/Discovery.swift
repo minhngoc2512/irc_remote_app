@@ -57,7 +57,7 @@ final class AtvDiscovery: ObservableObject {
                 Task { @MainActor in
                     guard let self else { return }
                     self.resolving[name] = nil
-                    if case .hostPort(let host, _) = remote, let ip = Self.address(host) {
+                    if let remote, case .hostPort(let host, _) = remote, let ip = Self.address(host) {
                         self.found.removeAll { $0.name == name || $0.host == ip }
                         self.found.append(FoundTv(name: name, host: ip))
                     }
