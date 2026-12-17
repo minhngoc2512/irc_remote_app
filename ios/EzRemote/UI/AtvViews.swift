@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 // Android KeyEvent codes.
 private let ATV_KEYS: [String: Int] = [
