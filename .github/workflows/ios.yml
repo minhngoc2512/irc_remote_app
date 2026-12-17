@@ -1,0 +1,58 @@
+name: iOS IPA
+
+# Builds an unsigned .ipa for sideloading (iloader, SideStore, AltStore sign it with your Apple ID).
+on:
+  push:
+    paths: ["ios/**", "android/i18n/**", ".github/workflows/ios.yml"]
+    tags: ["ios-v*"]
+  pull_request:
+    paths: ["ios/**", "android/i18n/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check generated strings are up to date
+        run: |
+          python3 ios/gen_strings.py
+          git diff --exit-code -- ios/EzRemote/Resources
+
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+
+      - name: Build
+        run: |
+          cd ios
+          xcodebuild -project EzRemote.xcodeproj -scheme EzRemote -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            -quiet build
+
+      - name: Package unsigned IPA
+        run: |
+          cd ios
+          rm -rf Payload && mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/EzRemote.app Payload/
+          zip -qry EzRemote.ipa Payload
+          ls -l EzRemote.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EzRemote-ipa
+          path: ios/EzRemote.ipa
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/ios-v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "EzRemote iOS ${GITHUB_REF_NAME#ios-v}" --notes "Unsigned IPA: install with iloader / SideStore / AltStore."
+          gh release upload "$GITHUB_REF_NAME" ios/EzRemote.ipa --clobber
