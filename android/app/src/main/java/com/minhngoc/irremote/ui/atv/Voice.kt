@@ -99,7 +99,6 @@ fun HoldToTalk(client: AtvRemote, accent: Color) {
         val recorder = AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, SAMPLE_RATE,
             AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(minBuf, SEND_BYTES))
         val pending = ByteArrayOutputStream()
-        val captured = ByteArrayOutputStream() // kept for diagnosis: files/last_voice.pcm
         val buf = ByteArray(2_048)
         var total = 0
         val started = System.currentTimeMillis()
@@ -109,7 +108,6 @@ fun HoldToTalk(client: AtvRemote, accent: Color) {
                 val n = recorder.read(buf, 0, buf.size)
                 if (n > 0) {
                     pending.write(buf, 0, n)
-                    captured.write(buf, 0, n)
                     total += n
                 } else if (n < 0) {
                     android.util.Log.e("AtvTrace", "mic read error $n (state=${recorder.recordingState})")
@@ -123,7 +121,8 @@ fun HoldToTalk(client: AtvRemote, accent: Color) {
             if (pending.size() > 0) client.sendVoice(session, pending.toByteArray())
         } finally {
             android.util.Log.e("AtvTrace", "mic captured $total bytes in ${System.currentTimeMillis() - started} ms")
-            runCatching { java.io.File(context.filesDir, "last_voice.pcm").writeBytes(captured.toByteArray()) }
+            // Older builds kept the last recording for debugging; remove it so no audio stays on the phone.
+            runCatching { java.io.File(context.filesDir, "last_voice.pcm").delete() }
             runCatching { recorder.stop() }
             recorder.release()
             client.endVoice(session)

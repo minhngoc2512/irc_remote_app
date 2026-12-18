@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EzRemote: Privacy policy</title>
+<meta name="description" content="EzRemote privacy policy: the app collects no personal data and talks only to devices on your own network.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<style>
+  :root { --room: #e8ecf0; --body: #f9fafb; --ink: #1d232b; --ink-soft: #66707c; --groove: #edf0f3; --shadow: rgba(42, 53, 66, .16); }
+  @media (prefers-color-scheme: dark) {
+    :root { --room: #16191d; --body: #22262c; --ink: #edf0f3; --ink-soft: #9aa4af; --groove: #1b1e23; --shadow: rgba(0, 0, 0, .45); }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--room); color: var(--ink); font-family: "Be Vietnam Pro", system-ui, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  .bar { display: flex; align-items: center; gap: 14px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 10px; }
+  .lang { margin-left: auto; display: flex; background: var(--groove); border-radius: 14px; padding: 3px; }
+  .lang button { border: 0; background: none; font: 600 13px/1 inherit; font-family: inherit; color: var(--ink-soft); padding: 8px 10px; border-radius: 11px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--body); color: var(--ink); box-shadow: 0 1px 3px var(--shadow); }
+  main { background: var(--body); border-radius: 28px; padding: 36px 40px; margin: 16px 0 40px; box-shadow: 0 1px 3px var(--shadow); }
+  h1 { font-size: 34px; letter-spacing: -.02em; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 30px 0 6px; }
+  .date { color: var(--ink-soft); margin: 0 0 20px; font-size: 14px; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  footer { color: var(--ink-soft); font-size: 14px; padding-bottom: 48px; }
+  [data-vi] { display: none; }
+  html[lang="vi"] [data-en] { display: none; }
+  html[lang="vi"] [data-vi] { display: revert; }
+  @media (max-width: 520px) { main { padding: 26px 22px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="brand" href="./"><img src="img/icon.svg" alt="">EzRemote</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-set-lang="en" aria-pressed="true">EN</button>
+      <button data-set-lang="vi" aria-pressed="false">VI</button>
+    </div>
+  </div>
+
+  <main>
+    <div data-en>
+      <h1>Privacy policy</h1>
+      <p class="date">Last updated: 18 December 2026</p>
+      <p>EzRemote is a remote-control app for infrared devices and for Android TV and LG webOS TVs on your home network. It has no accounts, no ads, no analytics and no server of its own. It collects no personal data, and nothing you do in the app is sent to the developer or to any third party.</p>
+
+      <h2>Microphone</h2>
+      <p>The microphone is used only while you hold or tap the talk button on an Android TV remote. The sound is streamed straight to that TV's voice assistant over your local network and is never saved on the phone or sent anywhere else. When you use dictation to type text on a TV, Android's own speech recognizer (for example Google's) turns your speech into text; that service is covered by its provider's privacy policy, and EzRemote receives only the resulting text.</p>
+
+      <h2>Network</h2>
+      <p>The app connects only to TVs and devices on the same Wi-Fi network: it finds them with mDNS/SSDP, controls them over the local network, and can wake a TV with a Wake-on-LAN packet. It does not connect to the internet for its own purposes. App shortcuts (such as YouTube) are links that the TV opens, not the phone.</p>
+
+      <h2>Data kept on your phone</h2>
+      <ul>
+        <li>The remotes and TVs you add, their names, IP and MAC addresses, and the pairing keys and certificate needed to talk to them.</li>
+        <li>Settings such as the app language and the last air-conditioner state.</li>
+      </ul>
+      <p>This data stays in the app's private storage. If Android backup is turned on for your Google account, Android may include it in your device backup, which is handled by Google under your backup settings. Uninstalling the app, or clearing its data, deletes it.</p>
+
+      <h2>Infrared</h2>
+      <p>Infrared signals are sent by the phone's IR emitter. The code database is bundled in the app; no lookup goes over the network.</p>
+
+      <h2>Children</h2>
+      <p>The app is not directed at children and collects no data from anyone.</p>
+
+      <h2>Changes and contact</h2>
+      <p>If this policy changes, the new version will be posted on this page with a new date. Questions: open an issue at <a href="https://github.com/minhngoc2512/irc_remote_app/issues">github.com/minhngoc2512/irc_remote_app</a>.</p>
+    </div>
+
+    <div data-vi>
+      <h1>Chính sách quyền riêng tư</h1>
+      <p class="date">Cập nhật: 18/12/2026</p>
+      <p>EzRemote là app điều khiển thiết bị hồng ngoại và TV Android TV, LG webOS trong mạng nhà bạn. App không có tài khoản, không quảng cáo, không phân tích sử dụng và không có máy chủ riêng. App không thu thập dữ liệu cá nhân, và không gửi bất kỳ thao tác nào của bạn cho nhà phát triển hay bên thứ ba.</p>
+
+      <h2>Micro</h2>
+      <p>Micro chỉ được dùng khi bạn bấm nút nói trên remote Android TV. Âm thanh được truyền thẳng tới trợ lý giọng nói của TV qua mạng nội bộ, không lưu trên điện thoại và không gửi đi nơi nào khác. Khi bạn đọc để nhập chữ lên TV, bộ nhận dạng giọng nói của Android (ví dụ của Google) chuyển giọng nói thành chữ; dịch vụ đó tuân theo chính sách của nhà cung cấp, EzRemote chỉ nhận lại đoạn chữ.</p>
+
+      <h2>Mạng</h2>
+      <p>App chỉ kết nối tới TV và thiết bị trong cùng mạng Wi-Fi: tìm bằng mDNS/SSDP, điều khiển qua mạng nội bộ, và có thể bật TV bằng gói Wake-on-LAN. App không tự kết nối internet. Các lối tắt ứng dụng (như YouTube) là đường dẫn do TV mở, không phải điện thoại.</p>
+
+      <h2>Dữ liệu lưu trên điện thoại</h2>
+      <ul>
+        <li>Các remote và TV bạn thêm, tên, địa chỉ IP và MAC, cùng khóa ghép nối và chứng chỉ cần để điều khiển chúng.</li>
+        <li>Cài đặt như ngôn ngữ app và trạng thái điều hòa gần nhất.</li>
+      </ul>
+      <p>Dữ liệu này nằm trong bộ nhớ riêng của app. Nếu bạn bật sao lưu Android cho tài khoản Google, Android có thể đưa nó vào bản sao lưu thiết bị do Google quản lý theo cài đặt của bạn. Gỡ app hoặc xóa dữ liệu app sẽ xóa toàn bộ.</p>
+
+      <h2>Hồng ngoại</h2>
+      <p>Tín hiệu hồng ngoại phát từ cổng IR của điện thoại. Cơ sở dữ liệu mã nằm sẵn trong app, không tra cứu qua mạng.</p>
+
+      <h2>Trẻ em</h2>
+      <p>App không hướng tới trẻ em và không thu thập dữ liệu của bất kỳ ai.</p>
+
+      <h2>Thay đổi và liên hệ</h2>
+      <p>Nếu chính sách thay đổi, bản mới sẽ được đăng ở trang này kèm ngày cập nhật. Câu hỏi: mở issue tại <a href="https://github.com/minhngoc2512/irc_remote_app/issues">github.com/minhngoc2512/irc_remote_app</a>.</p>
+    </div>
+  </main>
+
+  <footer>© 2026 Minh Ngoc · <a href="./">EzRemote</a></footer>
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    function set(lang) {
+      root.lang = lang;
+      document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.setLang === lang));
+      });
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    set(saved || ((navigator.language || '').toLowerCase().indexOf('vi') === 0 ? 'vi' : 'en'));
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        set(b.dataset.setLang);
+        try { localStorage.setItem('lang', b.dataset.setLang); } catch (e) {}
+      });
+    });
+  })();
+</script>
+</body>
+</html>
